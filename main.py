@@ -356,7 +356,8 @@ class ModernAsistan(QMainWindow):
         1. 'Uygulama Modu': Bilgisayarda yüklü PROGRAM ve OYUNLAR (Notepad, GTA, Hellblade).
         2. 'Youtube Modu': Müzik, video, klip istekleri.
         3. 'Web Modu': Tarihi olaylar (Kurtuluş Savaşı), kişiler (Atatürk), yemek tarifleri, 'Vikipedi' istekleri.
-        4. 'Sistem Modu': Bilgisayarı kapatmak.
+        4. 'Sistem Modu': Bilgisayarı kapatmak (shutdown).
+        5. 'Uyku Modu': Asistanı durdurmak, dinlemeyi bırakmak veya 'kendini kapat' komutları.
         """
 
         tools = [
@@ -390,6 +391,13 @@ class ModernAsistan(QMainWindow):
                     "name": "sistem_modu", "description": "PC Kapatma.",
                     "parameters": {"type": "object", "properties": {"islem": {"type": "string"}}, "required": ["islem"]}
                 }
+            },
+            {
+                "type": "function", "function": {
+                    "name": "uyku_modu", 
+                    "description": "Asistanın dinleme özelliğini durdurur.",
+                    "parameters": {"type": "object", "properties": {}, "required": []}
+                }
             }
         ]
 
@@ -414,6 +422,10 @@ class ModernAsistan(QMainWindow):
                     elif fn == "youtube_modu": sonuc = self.youtube_modu(args.get("sorgu"))
                     elif fn == "web_modu": sonuc = self.web_modu(args.get("sorgu"), args.get("platform", "google"))
                     elif fn == "sistem_modu": sonuc = self.sistem_modu(args.get("islem"))
+                    
+                    elif fn == "uyku_modu": 
+                        self.durdur() 
+                        sonuc = "Dinleme durduruldu."
                     
                     self.log_yaz(sonuc, "AI")
             else:
